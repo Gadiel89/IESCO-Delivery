@@ -295,6 +295,36 @@
     RECEIVED IN GOOD ORDER
   </p>
 </section>
+<section>
+  <h2>Gestión de entregas</h2>
+
+  <button type="button"
+    onclick="savePendingDelivery()">
+    💾 GUARDAR SIN FIRMA
+  </button>
+
+  <button type="button"
+    onclick="showDeliveries('pending')">
+    📂 ENTREGAS PENDIENTES
+  </button>
+
+  <button type="button"
+    onclick="finalizeDelivery()">
+    ✅ FINALIZAR ENTREGA
+  </button>
+
+  <button type="button"
+    onclick="sendDelivery()">
+    ✉️ ENVIAR POR CORREO
+  </button>
+
+  <button type="button"
+    onclick="showDeliveries('completed')">
+    📋 HISTORIAL DE ENTREGAS
+  </button>
+
+  <div id="deliveryList"></div>
+</section>
 
     <button type="submit">GENERAR PDF</button>
 
@@ -310,6 +340,8 @@
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script src="ocr.js"></script>
 <script src="signature.js"></script>
+<script src="storage.js"></script>
+<script src="share.js"></script>
 
 </body>
 
