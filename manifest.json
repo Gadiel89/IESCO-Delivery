@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "IESCO Delivery Receipt",
+  "short_name": "IESCO",
+  "description": "Generador de Delivery Receipt IESCO",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef1f5",
+  "theme_color": "#14283f"
+}
