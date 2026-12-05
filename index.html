@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+  <meta name="theme-color" content="#14283f">
+
+  <title>IESCO Delivery Receipt</title>
+
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+
+    * { box-sizing: border-box; }
+
+    body {
+
+      font-family: Arial, sans-serif;
+
+      background: #eef1f5;
+
+      margin: 0;
+
+      color: #14283f;
+
+    }
+
+    header {
+
+      background: #14283f;
+
+      color: white;
+
+      padding: 22px;
+
+      text-align: center;
+
+    }
+
+    main {
+
+      max-width: 700px;
+
+      margin: auto;
+
+      padding: 16px;
+
+    }
+
+    section {
+
+      background: white;
+
+      padding: 18px;
+
+      border-radius: 12px;
+
+      margin-bottom: 16px;
+
+    }
+
+    label {
+
+      display: block;
+
+      font-weight: bold;
+
+      margin-top: 12px;
+
+    }
+
+    input, select, textarea {
+
+      width: 100%;
+
+      padding: 12px;
+
+      margin-top: 6px;
+
+      border: 1px solid #ccd2da;
+
+      border-radius: 8px;
+
+      font-size: 16px;
+
+    }
+
+    button {
+
+      width: 100%;
+
+      padding: 16px;
+
+      margin-top: 12px;
+
+      border: 0;
+
+      border-radius: 8px;
+
+      background: #14283f;
+
+      color: white;
+
+      font-size: 17px;
+
+      font-weight: bold;
+
+    }
+
+    h2 { font-size: 18px; }
+
+    .dimensions {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 8px;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>IESCO</h1>
+
+  <p>DELIVERY RECEIPT</p>
+
+</header>
+
+<main>
+
+  <form id="receiptForm">
+
+    <section>
+
+      <h2>Información de la orden</h2>
+
+      <label>Sales Order</label>
+
+      <input id="salesOrder" required>
+
+      <label>Fecha</label>
+
+      <input id="date" type="date" required>
+
+      <label>Carrier</label>
+
+      <input id="carrier" value="OUR TRUCK">
+
+      <label>Destination</label>
+
+      <input id="destination">
+
+    </section>
+
+    <section>
+
+      <h2>DELIVERY TO</h2>
+
+      <label>Compañía C/O</label>
+
+      <input id="company">
+
+      <label>Dirección</label>
+
+      <input id="address">
+
+      <label>Ciudad, estado y ZIP</label>
+
+      <input id="city">
+
+    </section>
+
+    <section>
+
+      <h2>Información de mercancía</h2>
+
+      <label>Tipo de bulto</label>
+
+      <select id="packageType">
+
+        <option>SKID</option>
+
+        <option>BOX</option>
+
+        <option>CRATE</option>
+
+        <option>BUNDLE</option>
+
+        <option>PIECE</option>
+
+      </select>
+
+      <label>Cantidad</label>
+
+      <input id="quantity" type="number"
+
+        min="1" value="1" required>
+
+      <label>Peso total (LB)</label>
+
+      <input id="weight" type="number"
+
+        min="0" step="any">
+
+      <label>Dimensiones (IN)</label>
+
+      <div class="dimensions">
+
+        <input id="length" type="number"
+
+          placeholder="Largo" min="0" step="any">
+
+        <input id="width" type="number"
+
+          placeholder="Ancho" min="0" step="any">
+
+        <input id="height" type="number"
+
+          placeholder="Alto" min="0" step="any">
+
+      </div>
+
+      <label>Volumen total (FT³)</label>
+
+      <input id="cube" readonly>
+
+      <label>Booking Information</label>
+
+      <textarea id="booking" rows="2"></textarea>
+
+      <label>MARKS &amp; DESCRIPTION</label>
+
+      <textarea id="marks" rows="4"
+
+        placeholder="Cliente, OC y destino"></textarea>
+
+    </section>
+
+    <button type="submit">GENERAR PDF</button>
+
+    <button type="reset">NUEVO RECIBO</button>
+
+  </form>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
