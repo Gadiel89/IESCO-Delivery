@@ -1,10 +1,11 @@
-const CACHE_NAME = "iesco-delivery-v2";;
+const CACHE_NAME = "iesco-delivery-v3";
 
 const FILES = [
   "./",
   "./index.html",
   "./app.js",
   "./ocr.js",
+  "./signature.js",
   "./manifest.json",
   "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
 ];
