@@ -205,6 +205,19 @@
     <section>
 
       <h2>Información de mercancía</h2>
+<div id="packageList"></div>
+
+<button type="button"
+  onclick="addPackage()">
+  + AGREGAR EMBALAJE
+</button>
+
+<p id="packageTotals"
+  style="font-weight:bold;">
+  TOTAL: 0 PACKAGES
+</p>
+
+<div id="legacyPackages" style="display:none;">
 
       <label>Tipo de bulto</label>
 
@@ -255,7 +268,7 @@
       <label>Volumen total (FT³)</label>
 
       <input id="cube" readonly>
-
+</div>
       <label>Booking Information</label>
 
       <textarea id="booking" rows="2"></textarea>
@@ -343,6 +356,11 @@
 <script src="storage.js"></script>
 <script src="share.js"></script>
 <script src="deliveries.js"></script>
+<script src="packages.js"></script>
+
+<script>
+  addPackage();
+</script>
 
 </body>
 
