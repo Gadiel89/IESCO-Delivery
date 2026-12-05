@@ -1,4 +1,4 @@
-const CACHE_NAME = "iesco-delivery-v5";
+const CACHE_NAME = "iesco-delivery-v6";
 
 const FILES = [
   "./",
