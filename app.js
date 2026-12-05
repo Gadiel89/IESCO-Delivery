@@ -182,29 +182,44 @@ $("receiptForm").addEventListener("submit", e => {
     txt("BOOKING INFORMATION", 109, 58, 6.5, true, "center");
     txt("MARKS & DESCRIPTION", 167, 58, 7, true, "center");
 
-    const qty = Number(val("quantity"));
-    const type = val("packageType");
+    
+    const totals = getPackageTotals();
+    const grouped = {};
 
-    txt(qty + " " + type +
-      (qty > 1 ? (type === "BOX" ? "ES" : "S") : ""),
-      25, 68, 11, true, "center");
+    packingItems.forEach(item => {
+      grouped[item.type] =
+        (grouped[item.type] || 0) +
+        item.quantity;
+    });
 
-    if (val("weight")) {
-      txt(val("weight") + " LB",
-        65.5, 68, 11, true, "center");
-    }
+    Object.entries(grouped)
+      .forEach(([type, qty], index) => {
+        const plural = qty > 1
+          ? (type === "BOX" ? "ES" : "S")
+          : "";
 
-    if (val("cube")) {
-      txt(val("cube") + " FT³",
-        65.5, 73.5, 10, true, "center");
+        txt(
+          qty + " " + type + plural,
+          25, 68 + index * 7,
+          10, true, "center"
+        );
+      });
 
-      txt([
-        val("length"),
-        val("width"),
-        val("height")
-      ].join(" x ") + " IN",
-        65.5, 79, 8, false, "center");
-    }
+    txt(
+      totals.weight.toFixed(2) + " LB",
+      65.5, 68, 11, true, "center"
+    );
+
+    txt(
+      totals.cube.toFixed(2) + " FT³",
+      65.5, 76, 10, true, "center"
+    );
+
+    txt(
+      "TOTAL: " + totals.quantity,
+      25, 104, 8, true, "center"
+    );
+
 
     wrapped(val("booking"), 93, 66, 32, 10);
     wrapped(val("marks"), 132, 66, 70, 10);
