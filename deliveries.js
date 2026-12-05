@@ -190,6 +190,19 @@ async function showDeliveries(status) {
               const el = document.getElementById(id);
               if (el) el.value = value;
             });
+packingItems = Array.isArray(record.data.packages)
+  ? JSON.parse(JSON.stringify(record.data.packages))
+  : [{
+      id: crypto.randomUUID(),
+      type: record.data.packageType || "SKID",
+      quantity: Number(record.data.quantity) || 1,
+      weight: Number(record.data.weight) || 0,
+      length: Number(record.data.length) || 0,
+      width: Number(record.data.width) || 0,
+      height: Number(record.data.height) || 0
+    }];
+
+renderPackages();
 
           currentDeliveryId = record.id;
 
