@@ -17,6 +17,7 @@ data.packages = JSON.parse(
   return data;
 }
 
+
 function buildDeliveryPDF() {
   const form = document.getElementById("receiptForm");
 
@@ -24,8 +25,24 @@ function buildDeliveryPDF() {
   window.deliveryAction = true;
 
   try {
-    form.requestSubmit();
-    return window.generatedDeliveryPDF;
+    form.dispatchEvent(
+      new Event("submit", {
+        bubbles: true,
+        cancelable: true
+      })
+    );
+
+    const result = window.generatedDeliveryPDF;
+
+    if (!result || !(result.blob instanceof Blob)
+        || result.blob.size === 0) {
+      throw new Error(
+        "No se pudo generar el PDF. La entrega sigue pendiente."
+      );
+    }
+
+    return result;
+
   } finally {
     window.deliveryAction = false;
   }
