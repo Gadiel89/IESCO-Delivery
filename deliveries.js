@@ -16,37 +16,20 @@ data.packages = JSON.parse(
 
   return data;
 }
+
 function buildDeliveryPDF() {
-  const form = document.getElementById("receiptForm");
+  const result = generateDeliveryPDF();
 
-  window.generatedDeliveryPDF = null;
-  window.deliveryAction = true;
-
-  try {
-    form.dispatchEvent(
-      new Event("submit", {
-        bubbles: true,
-        cancelable: true
-      })
+  if (!result ||
+      !(result.blob instanceof Blob) ||
+      result.blob.size === 0) {
+    throw new Error(
+      "No se pudo generar el PDF. La entrega sigue pendiente."
     );
-
-    const result = window.generatedDeliveryPDF;
-
-    if (!result || !(result.blob instanceof Blob)
-        || result.blob.size === 0) {
-      throw new Error(
-        "No se pudo generar el PDF. La entrega sigue pendiente."
-      );
-    }
-
-    return result;
-
-
-  } finally {
-    window.deliveryAction = false;
   }
-}
 
+  return result;
+}
 
 async function savePendingDelivery() {
   try {
