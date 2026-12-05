@@ -16,8 +16,6 @@ data.packages = JSON.parse(
 
   return data;
 }
-
-
 function buildDeliveryPDF() {
   const form = document.getElementById("receiptForm");
 
@@ -42,6 +40,7 @@ function buildDeliveryPDF() {
     }
 
     return result;
+
 
   } finally {
     window.deliveryAction = false;
