@@ -237,7 +237,42 @@ renderPackages();
           );
       }
 
-      card.append(title, customer, button);
+      
+      const deleteButton = document.createElement("button");
+
+      deleteButton.type = "button";
+      deleteButton.textContent = "ELIMINAR ORDEN";
+      deleteButton.style.backgroundColor = "#b91c1c";
+
+      deleteButton.onclick = async () => {
+        const confirmed = confirm(
+          "¿Deseas eliminar permanentemente la orden " +
+          record.data.salesOrder + "?"
+        );
+
+        if (!confirmed) return;
+
+        try {
+          await deleteDelivery(record.id);
+
+          if (currentDeliveryId === record.id) {
+            document.getElementById("receiptForm").reset();
+            currentDeliveryId = null;
+            packingItems = [];
+            addPackage();
+          }
+
+          await showDeliveries(status);
+
+          alert("Orden eliminada correctamente.");
+
+        } catch (error) {
+          alert("Error al eliminar: " + error.message);
+        }
+      };
+
+      card.append(title, customer, button, deleteButton);
+
       container.appendChild(card);
     });
   } catch (error) {
