@@ -297,11 +297,10 @@ if (!window.deliveryAction) {
   pdf.save(filename);
 }
 
-    );
-  } catch (error) {
-    alert(error.message);
-  }
-});
+} catch (error) {
+  alert("ERROR PDF: " + error.message);
+  console.error(error);
+}
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js")
