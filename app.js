@@ -233,6 +233,41 @@ $("receiptForm").addEventListener("submit", e => {
 
     txt("DATE", 167, 128, 6);
     line(177, 128.5, 202, 128.5);
+const signature = getSignature();
+const receiver = val("receiverName");
+
+if (signature) {
+  pdf.addImage(
+    signature, "PNG",
+    130, y(118.5), 25, 8.75
+  );
+
+  if (receiver) {
+    fit(receiver, 125, 130.5, 39, 5);
+  }
+
+  const now = signatureTime || new Date();
+
+  const hour = now.getHours();
+  const minutes = String(
+    now.getMinutes()
+  ).padStart(2, "0");
+
+  const time =
+    (hour % 12 || 12) + ":" + minutes;
+
+  txt(time, 178, 122.5, 7);
+
+  txt("X", 196,
+    hour < 12 ? 121.5 : 124,
+    6, true
+  );
+
+  txt(
+    now.toLocaleDateString("en-US"),
+    178, 128, 6
+  );
+}
 
     txt(copy, 108, 135.5, 8, true, "center");
   }
