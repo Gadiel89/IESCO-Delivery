@@ -281,10 +281,22 @@ if (signature) {
 
     receipt(140, "RECEIVER COPY");
 
-    pdf.save(
-      "IESCO_Delivery_Receipt_" +
-      val("salesOrder").replace(/[^a-zA-Z0-9_-]/g, "_") +
-      ".pdf"
+    const filename =
+  "IESCO_Delivery_Receipt_" +
+  val("salesOrder").replace(/[^a-zA-Z0-9_-]/g, "_") +
+  ".pdf";
+
+const blob = pdf.output("blob");
+
+window.generatedDeliveryPDF = {
+  blob: blob,
+  filename: filename
+};
+
+if (!window.deliveryAction) {
+  pdf.save(filename);
+}
+
     );
   } catch (error) {
     alert(error.message);
