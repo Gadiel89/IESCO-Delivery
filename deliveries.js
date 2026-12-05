@@ -88,12 +88,17 @@ async function savePendingDelivery() {
 
 async function finalizeDelivery() {
   try {
+    const data = collectDelivery();
+
+    if (!data.salesOrder.trim()) {
+      alert("Ingresa el Sales Order.");
+      return;
+    }
+
     if (!getSignature()) {
       alert("Falta la firma del cliente.");
       return;
     }
-
-    const data = collectDelivery();
 
     if (!data.receiverName.trim()) {
       alert("Ingresa el nombre de quien recibe.");
@@ -102,10 +107,10 @@ async function finalizeDelivery() {
 
     const documentPDF = buildDeliveryPDF();
 
-    if (!documentPDF) return;
+    const id = currentDeliveryId || crypto.randomUUID();
 
     await saveDelivery({
-      id: currentDeliveryId || crypto.randomUUID(),
+      id: id,
       status: "completed",
       data: data,
       pdf: documentPDF.blob,
@@ -113,19 +118,39 @@ async function finalizeDelivery() {
       updated: new Date().toISOString()
     });
 
+    const records = await getDeliveries();
+
+    const saved = records.find(r =>
+      r.id === id &&
+      r.status === "completed" &&
+      r.pdf instanceof Blob &&
+      r.pdf.size > 0
+    );
+
+    if (!saved) {
+      throw new Error(
+        "No se pudo verificar el PDF guardado."
+      );
+    }
+
     currentDeliveryId = null;
 
-    alert("Entrega firmada y guardada.");
-
     document.getElementById("receiptForm").reset();
-packingItems = [];
-addPackage();
+
+    clearSignature();
+
+    packingItems = [];
+    addPackage();
 
     await showDeliveries("completed");
+
+    alert("Entrega finalizada. PDF firmado y guardado correctamente.");
+
   } catch (error) {
     alert(error.message);
   }
 }
+
 
 async function sendDelivery() {
   if (!getSignature()) {
