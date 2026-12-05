@@ -39,9 +39,7 @@ $("receiptForm").addEventListener("reset", () => {
   }, 0);
 });
 
-$("receiptForm").addEventListener("submit", e => {
-  e.preventDefault();
-  calculateCube();
+function generateDeliveryPDF() {
 
   if (!window.jspdf) {
     alert("No se pudo cargar el generador PDF.");
@@ -301,21 +299,47 @@ if (signature) {
   val("salesOrder").replace(/[^a-zA-Z0-9_-]/g, "_") +
   ".pdf";
 
-const blob = pdf.output("blob");
 
-window.generatedDeliveryPDF = {
-  blob: blob,
-  filename: filename
-};
+    const blob = pdf.output("blob");
 
-if (!window.deliveryAction) {
-  pdf.save(filename);
+    return {
+      blob: blob,
+      filename: filename
+    };
+
+  } catch (error) {
+    throw new Error("ERROR PDF: " + error.message);
+  }
 }
 
-} catch (error) {
-  alert("ERROR PDF: " + error.message);
-  console.error(error);
-}
+$("receiptForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  try {
+    const result = generateDeliveryPDF();
+
+    if (!result || !result.blob) {
+      throw new Error("No se pudo generar el PDF.");
+    }
+
+    const url = URL.createObjectURL(result.blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = result.filename;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 60000);
+
+  } catch (error) {
+    alert(error.message);
+  }
+});
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js")
